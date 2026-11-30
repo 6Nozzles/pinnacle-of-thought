@@ -7,7 +7,7 @@ export function Logo() {
       <img
         src={logoBright}
         alt="Pinnacle of Thought Logo"
-        className="relative  z-0 block h-full w-full scale-[1.35] object-contain"
+        className="relative z-0 block h-full w-full scale-[1.35] object-contain"
       />
     </div>
   );
@@ -21,24 +21,24 @@ export default function HomePage() {
           <Logo />
         </div>
 
-        <h1 className="text-2xl mb-8 text-shadow-sm text-shadow-green-400 font-bold uppercase tracking-widest text-blue-900">
+        <h1 className="mb-8 text-2xl font-bold uppercase tracking-widest text-blue-900 drop-shadow-sm">
           Pinnacle of Thought
         </h1>
 
-        <hr></hr>
+        <hr className="border-slate-900/15" />
 
-        <h2 className="text-2xl mt-8 sm:text-3xl font-bold tracking-tight text-slate-950">
+        <h2 className="mt-8 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
           Free Self-Reflection Tools &amp; Cognitive Exploration—Not a Diagnosis
         </h2>
 
-        <p className="text-slate-900 font-medium leading-relaxed">
+        <p className="font-medium leading-relaxed text-slate-900">
           After years of navigating a mental health misdiagnosis, simple self-reflection tools and
           career direction helped clarify what was actually happening. Pinnacle of Thought brings
           free quizzes and cognitive assessments together so you can explore patterns at your own
           pace—with zero paywalls or subscriptions.
         </p>
 
-        <p className="text-sm text-slate-800 leading-relaxed">
+        <p className="text-sm leading-relaxed text-slate-800">
           These tools offer perspective rather than clinical answers. Please consult a qualified
           healthcare professional for diagnosis or care, or reach out to crisis support if you are in
           immediate distress.
@@ -48,12 +48,12 @@ export default function HomePage() {
       <div className="mx-auto grid max-w-3xl gap-5 text-left sm:grid-cols-2">
         <Link
           to="/quizzes"
-          className="group rounded-xl border border-white/80 bg-white/75 backdrop-blur-sm p-6 transition hover:border-green-600/60 hover:bg-white/90"
+          className="group rounded-xl border border-white/80 bg-white/75 p-6 backdrop-blur-sm transition hover:border-green-600/60 hover:bg-white/90"
         >
           <h3 className="text-xl font-semibold text-green-800 group-hover:text-blue-900">
-            Conditions & Quizzes
+            Conditions &amp; Quizzes
           </h3>
-          <p className="mt-2 text-sm text-slate-800 leading-relaxed">
+          <p className="mt-2 text-sm leading-relaxed text-slate-800">
             Explore condition guides and reflective quizzes to see which patterns resonate with you.
           </p>
           <span className="mt-4 inline-block text-sm font-semibold text-blue-900">
@@ -63,17 +63,17 @@ export default function HomePage() {
 
         <Link
           to="/iq-test"
-          className="group rounded-xl border border-white/80 bg-white/75 backdrop-blur-sm p-6 transition hover:border-green-600/60 hover:bg-white/90"
+          className="group rounded-xl border border-white/80 bg-white/75 p-6 backdrop-blur-sm transition hover:border-green-600/60 hover:bg-white/90"
         >
           <h3 className="text-xl font-semibold text-green-800 group-hover:text-blue-900">
-            IQ &amp; Reasoning Test
+            IQ, Reasoning &amp; Personality Test
           </h3>
-          <p className="mt-2 text-sm text-slate-800 leading-relaxed">
-            Test logic, pattern recognition, and problem-solving skills to explore your cognitive
-            strengths.
+          <p className="mt-2 text-sm leading-relaxed text-slate-800">
+            Explore your reasoning domains, work-style personality traits, cognitive strengths,
+            best-fit fields, and career roles.
           </p>
           <span className="mt-4 inline-block text-sm font-semibold text-blue-900">
-            Start test →
+            Start assessment →
           </span>
         </Link>
       </div>
