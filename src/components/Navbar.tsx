@@ -6,6 +6,8 @@ const NAV_LINKS = [
   { to: '/quizzes', label: 'Conditions & Quizzes' },
   { to: '/iq-test', label: 'IQ & Reasoning Test' },
   { to: '/mindfulness', label: 'Mindfulness Exercises' },
+  { to: '/get-help', label: 'Get Help'},
+  { to: '/about-page', label: 'About' },
 ];
 
 export default function Navbar() {

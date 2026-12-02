@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
+function upsertMetaTag(attributeName: 'name' | 'property', attributeValue: string, content: string) {
+  let tag = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attributeName, attributeValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
 type SheetId = 'mountains' | 'mandala' | 'forest' | 'waves' | 'prism' | 'desert';
 
 interface ColoringSheet {
@@ -87,6 +97,32 @@ export default function MindfulnessPage() {
 
   const currentPattern = BREATH_PATTERNS[breathMode];
   const currentPhase = currentPattern.phases[phaseIndex] ?? currentPattern.phases[0];
+
+  useEffect(() => {
+    const robotsTag = document.querySelector('meta[name="robots"]');
+    if (robotsTag) {
+      robotsTag.remove();
+    }
+
+    const pageTitle = 'Mindfulness Coloring Pages & Grounding Tools | Pinnacle of Thought';
+    const pageDescription =
+      'Interactive SVG coloring sheets, box breathing and 4-7-8 timers, 5-4-3-2-1 sensory grounding, and a private scratchpad—100% free on Pinnacle of Thought.';
+    const canonicalUrl = 'https://pinnacleofthought.org/mindfulness';
+
+    document.title = pageTitle;
+    upsertMetaTag('name', 'description', pageDescription);
+    upsertMetaTag('property', 'og:title', pageTitle);
+    upsertMetaTag('property', 'og:description', pageDescription);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }, []);
 
   useEffect(() => {
     if (!isBreathing) return;
@@ -957,8 +993,6 @@ export default function MindfulnessPage() {
           )}
         </div>
       </div>
-        
-    
 
       {/* Two-Column Coping Tools: Breathing Guide + 5-4-3-2-1 Grounding */}
       <div className="grid gap-6 md:grid-cols-2">

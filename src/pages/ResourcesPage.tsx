@@ -1,7 +1,44 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { CONDITIONS } from '../data/conditions';
 
+function upsertMetaTag(attributeName: 'name' | 'property', attributeValue: string, content: string) {
+  let tag = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attributeName, attributeValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
 export default function ResourcesPage() {
+  useEffect(() => {
+    const robotsTag = document.querySelector('meta[name="robots"]');
+    if (robotsTag) {
+      robotsTag.remove();
+    }
+
+    const pageTitle = 'Mental Health Resources & Self-Reflection Quizzes | Pinnacle of Thought';
+    const pageDescription =
+      'Free, non-diagnostic guides, coping strategies, and self-reflection quizzes for common mental health conditions on Pinnacle of Thought.';
+    const canonicalUrl = 'https://pinnacleofthought.org/resources';
+
+    document.title = pageTitle;
+    upsertMetaTag('name', 'description', pageDescription);
+    upsertMetaTag('property', 'og:title', pageTitle);
+    upsertMetaTag('property', 'og:description', pageDescription);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }, []);
+
   return (
     <article className="space-y-6">
       <section className="rounded-2xl border border-white/80 bg-white/80 p-6 shadow-sm backdrop-blur-xs sm:p-8">

@@ -1,10 +1,57 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import DisorderQuiz from '../components/DisorderQuiz';
 import { CONDITIONS } from '../data/conditions';
 
+function upsertMetaTag(attributeName: 'name' | 'property', attributeValue: string, content: string) {
+  let tag = document.querySelector(`meta[${attributeName}="${attributeValue}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attributeName, attributeValue);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', content);
+}
+
 export default function ConditionDetailPage() {
   const { slug } = useParams();
   const condition = CONDITIONS.find((item) => item.slug === slug);
+
+  useEffect(() => {
+    const robotsTag = document.querySelector('meta[name="robots"]');
+
+    if (!condition) {
+      document.title = 'Condition Not Found | Pinnacle of Thought';
+      upsertMetaTag(
+        'name',
+        'description',
+        'The requested condition guide could not be found on Pinnacle of Thought.'
+      );
+      upsertMetaTag('name', 'robots', 'noindex, nofollow');
+      return;
+    }
+
+    if (robotsTag) {
+      robotsTag.remove();
+    }
+
+    const pageTitle = `${condition.name} — Signs, Coping & Quiz | Pinnacle of Thought`;
+    const canonicalUrl = `https://pinnacleofthought.org/resources/${condition.slug}`;
+
+    document.title = pageTitle;
+    upsertMetaTag('name', 'description', condition.summary);
+    upsertMetaTag('property', 'og:title', pageTitle);
+    upsertMetaTag('property', 'og:description', condition.summary);
+    upsertMetaTag('property', 'og:url', canonicalUrl);
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+  }, [condition]);
 
   if (!condition) {
     return (
